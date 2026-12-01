@@ -21,7 +21,7 @@
   <text x="330" y="166" class="value" text-anchor="end">0</text>
   <line x1="40" x2="330" y1="180" y2="180" class="rule"/>
   <text x="40" y="202" class="label">Commits (last year)</text>
-  <text x="330" y="202" class="value" text-anchor="end">104</text>
+  <text x="330" y="202" class="value" text-anchor="end">105</text>
   <line x1="40" x2="330" y1="216" y2="216" class="rule"/>
   <text x="40" y="238" class="label">Pull requests (last year)</text>
   <text x="330" y="238" class="value" text-anchor="end">9</text>
