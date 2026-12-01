@@ -96,6 +96,7 @@ LANGUAGE_COLORS = {
     "Java": "#B07219",
     "Shell": "#89E051",
 }
+TECH_STACK = "Playwright · Selenium · RestAssured · TestNG · Java · Python"
 FONT = "-apple-system, Segoe UI, Helvetica, Arial, sans-serif"
 
 
@@ -122,7 +123,7 @@ def build_svg(user):
     largest = top_languages[0][1] if top_languages else 1
 
     row_pitch = 36
-    first_row = 146
+    first_row = 166
     height = first_row + (len(stats) - 1) * row_pitch + 52
 
     rows = []
@@ -159,9 +160,10 @@ def build_svg(user):
   <rect x="0.5" y="0.5" width="759" height="{height - 1}" rx="10" class="card"/>
   <text x="40" y="46" class="title">{name}</text>
   <text x="40" y="68" class="subtitle">@{html.escape(LOGIN)} · AI &amp; QA engineering</text>
-  <text x="40" y="106" class="section">OVERVIEW</text>
-  <text x="396" y="106" class="section">TOP LANGUAGES BY CODE SIZE</text>
-  <line x1="360" x2="360" y1="90" y2="{height - 40}" class="divider"/>
+  <text x="40" y="92" class="subtitle">{html.escape(TECH_STACK)}</text>
+  <text x="40" y="126" class="section">OVERVIEW</text>
+  <text x="396" y="126" class="section">TOP LANGUAGES BY CODE SIZE</text>
+  <line x1="360" x2="360" y1="110" y2="{height - 40}" class="divider"/>
   {chr(10).join("  " + row for row in rows)}
   {chr(10).join("  " + bar for bar in bars)}
   <text x="40" y="{height - 18}" class="footer">Updated daily from the GitHub API</text>
