@@ -58,6 +58,29 @@ def fetch_user(login):
     return body["data"]["user"]
 
 
+PLAYWRIGHT_QUERY = """
+query($owner: String!, $name: String!) {
+  repository(owner: $owner, name: $name) {
+    pushedAt
+    defaultBranchRef { target { ... on Commit { history { totalCount } } } }
+  }
+}
+"""
+
+
+def fetch_playwright_progress(login):
+    body = request(
+        "https://api.github.com/graphql",
+        {"query": PLAYWRIGHT_QUERY, "variables": {"owner": login, "name": "playwright-learning"}},
+    )
+    repo = (body.get("data") or {}).get("repository")
+    if not repo or not repo["defaultBranchRef"]:
+        return None
+    commits = repo["defaultBranchRef"]["target"]["history"]["totalCount"]
+    last_push = datetime.date.fromisoformat(repo["pushedAt"][:10])
+    return commits, last_push
+
+
 def language_bytes(repos):
     totals = Counter()
     for repo in repos:
@@ -116,6 +139,13 @@ def build_svg(user):
         ("Current streak (days)", current_streak),
         ("Longest streak (days)", longest_streak),
     ]
+    playwright = fetch_playwright_progress(LOGIN)
+    if playwright:
+        commits, last_push = playwright
+        noun = "commit" if commits == 1 else "commits"
+        stats.append(("Playwright", f"{commits} {noun} · last {last_push:%b %d}"))
+    else:
+        stats.append(("Playwright", "not published yet"))
 
     languages = language_bytes(repos)
     total_bytes = sum(languages.values()) or 1
@@ -130,7 +160,8 @@ def build_svg(user):
     for index, (label, value) in enumerate(stats):
         y = first_row + index * row_pitch
         rows.append(f'<text x="40" y="{y}" class="label">{html.escape(label)}</text>')
-        rows.append(f'<text x="330" y="{y}" class="value" text-anchor="end">{value:,}</text>')
+        display = f"{value:,}" if isinstance(value, int) else html.escape(str(value))
+        rows.append(f'<text x="330" y="{y}" class="value" text-anchor="end">{display}</text>')
         if index < len(stats) - 1:
             rows.append(f'<line x1="40" x2="330" y1="{y + 14}" y2="{y + 14}" class="rule"/>')
 
