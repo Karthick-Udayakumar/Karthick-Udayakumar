@@ -98,6 +98,6 @@ Chennai, India · Open to Gen AI / LLM Engineering and SDET Leadership roles
 
 <div align="center">
 
-<img src="./github-metrics.svg" alt="GitHub metrics" />
+<img src="https://raw.githubusercontent.com/Karthick-Udayakumar/Karthick-Udayakumar/main/github-metrics.svg?v=2" alt="GitHub metrics" />
 
 </div>
