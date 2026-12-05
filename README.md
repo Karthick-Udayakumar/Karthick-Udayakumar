@@ -91,6 +91,6 @@ I review an agentic QA platform used by about 10 teams. Each team built its know
 
 <div align="center">
 
-Open to Forward Deployed Engineer and GenAI Engineer roles in Chennai · [LinkedIn](https://www.linkedin.com/in/karthickudayakumar)
+Open to Forward Deployed Engineer and GenAI Engineer roles in Chennai · [LinkedIn](https://www.linkedin.com/in/karthickudayakumar) · [Personal site](https://fde-site-ten.vercel.app)
 
 </div>
