@@ -1,99 +1,51 @@
-<div align="center">
-
 # Karthick Udayakumar
 
-### Gen AI / LLM Engineer · SDET Manager · Gen AI Architect
+Forward Deployed Engineer / GenAI Engineer, Chennai
 
-15 years in quality engineering, now building production LLM agents for software delivery teams.
+15 years in quality engineering. I built 5 AI agents on AWS Bedrock and Lambda for QA teams, from the problems the teams had, and I now lead GenAI engineering for QA at Cognizant.
 
-Chennai, India · Open to Gen AI / LLM Engineering and SDET Leadership roles
+## How I build agents
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/karthick-udayakumar)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:karthick2490@gmail.com)
+- Deterministic code first. It calls Bedrock through a Lambda API only for the reasoning step, and writes the output in the format the team needs.
+- Model, temperature and output tokens are set per call, and I pick the model that fits each task.
+- Retrieval uses Amazon OpenSearch through Bedrock Knowledge Bases. One markdown file per user story and per defect, with only the key metadata kept.
+- Azure DevOps MCP reads PBIs, defects, acceptance criteria, pull requests and the diff between main and the PR branch.
+- GitHub Copilot is my code assistant, with copilot instructions and skills.
+- I evaluate agent output with rubrics: completeness, correctness, coverage, testability and executability.
+- Rollout: build and test, pilot with test leads and volunteers, take feedback and release in phases, train every team, then present results and accuracy to the customer.
 
-**Quick links:** [AI Agent Engineering Playbook](https://github.com/Karthick-Udayakumar/ai-agent-engineering-playbook) · [Locator Studio](https://github.com/Karthick-Udayakumar/ai-locator-studio) · [Jira QA Agent](https://github.com/Karthick-Udayakumar/jira-qa-agent) · [API Automation Framework](https://github.com/Karthick-Udayakumar/api-automation-framework)
+## The 5 agents (TCS, Jun 2023 to Aug 2026)
 
-</div>
+Built for 8 functional teams on a monthly release of 120 to 130 requirements. The customer approved each agent and rolled it out to other teams. The code ran in a customer account, so it is not public.
 
----
+**Test case generation.** Reads a PBI, its acceptance criteria and related defects, and writes test cases that QA reviews and uploads to Azure DevOps through an Excel export. Manual design took about 1 day per PBI. It now takes under 15 minutes, at 85 to 90% accuracy. About 100 PBIs a release use it.
 
-## Impact at a glance
+**PR impact analysis.** Takes a PBI and compares the pull request diff to main. It reports the impact on APIs, database, stored procedures, UI and workflows, which regression and smoke suites to run, what changed for users, breaking changes, and questions for the developer and product owner. Manual analysis took 3 hours to 1 day. It now takes under 15 minutes. All 130 PBIs a release use it.
 
-- **5 production LLM agents** (LangChain, Azure OpenAI, RAG) delivering **~$21K annual savings** across 8 delivery teams
-- **87% faster regression:** 72 hours → 9 hours with a Selenium/TestNG framework across 40+ applications
-- **80% less test case effort:** 6–8 hours per PBI → under 15 minutes with a RAG pipeline
-- **2–4 hours → 3–5 minutes** per PR for QA impact analysis (AI-assisted)
-- **Zero critical production defects** for 18+ months while leading a 45-member QA organization
+**Code coverage.** Reads the repository, database, APIs, service-to-service calls, stored procedures and cross-repository impacts, then generates test cases. For apps with little or no regression suite, it builds one in under 1 hour. That took about 2 weeks by hand. It runs on demand.
 
----
+**API test case generation.** Takes a sample request and response plus the auth type, and generates positive, negative, edge, boundary and exploratory cases from my rules. It runs them in a low-code UI and shows pass or fail with the responses. QA can validate about 70% of testing in under 1 hour. About 25 PBIs a release use it.
 
-## Featured projects
+**Release reporting.** Connects to Azure DevOps and reports sprint velocity, open and closed bugs, done and ready-to-test PBIs, blockers, completion percentage and release readiness against the planned features. The manual PowerPoint took 1 day. It now takes under 10 minutes, for the weekly meeting and on demand.
 
-| Project | What it does | Stack |
-|---|---|---|
-| [AI Agent Engineering Playbook](https://github.com/Karthick-Udayakumar/ai-agent-engineering-playbook) | Versioned system-message framework for AI agents on Amazon Bedrock, with compose, verify, lint and eval tooling, CI, and a v1.1.0 release. [Live docs](https://karthick-udayakumar.github.io/ai-agent-engineering-playbook/) | Python · Amazon Bedrock · GitHub Actions |
-| [Locator Studio](https://github.com/Karthick-Udayakumar/ai-locator-studio) | Generates Playwright and Selenium locators from live pages, ranks them by stability, and rejects brittle selectors. | Python · Playwright · Selenium |
-| [Jira QA Agent](https://github.com/Karthick-Udayakumar/jira-qa-agent) | Turns Jira user stories into Positive, Negative, BVA and Edge test cases with a Groq LLM. | Python · Groq · Jira REST API |
-| [API Automation Framework](https://github.com/Karthick-Udayakumar/api-automation-framework) | Multi-module framework with dynamic auth, environment-based runs and Allure reporting. | Java · RestAssured · TestNG · Maven |
+## Case: getting a team to trust the test case agent
 
-Also in progress: [Playwright learning](https://github.com/Karthick-Udayakumar/playwright-learning), hands-on practice with locators, assertions, page objects, network mocking and trace debugging.
+The team did not trust the first results. I removed PBIs that were not needed, kept only the key fields, wrote one file per PBI and per defect instead of one large file, and tuned the system rules, output tokens and temperature. I also added an Excel export that fits Azure DevOps. Accuracy reached 85 to 90%, and the teams started using it.
 
----
+## Now: Cognizant, Manager, GenAI Engineering (Aug 2026 to present)
 
-## Experience
+I review an agentic QA platform used by about 10 teams. Each team had built its knowledge base differently, and test case accuracy was low. I analysed user stories, defects and regression suites, wrote a prompt that splits them into five files (requirements, workflows, workflow steps, dependencies and business rules), and used those as the knowledge base. Test case accuracy went from 50% to 75%. Finding that the Bedrock system message ignored workflow steps, and adding them, made the steps accurate. I also recommended converting test cases to an MCP-friendly format and piloting on a few user stories first, because the automation agent was not yet producing reliable scripts.
 
-**Cognizant**, Chennai · Manager – AI Initiatives → GenAI Engineer · *Aug 2026 – Present*
-- Driving GenAI adoption across QA teams, evaluating and refining AI agents and GenAI-driven testing workflows.
-- Identifying opportunities for GenAI-assisted test case and test script generation with QA and automation teams.
+## Public repositories
 
-**Tata Consultancy Services (TCS)**, Chennai · *Jun 2011 – Aug 2026*
-
-- **Associate Consultant**, Jul 2024 – Aug 2026
-  - Built and deployed 5 production LLM agents for test case generation, API testing, PR impact analysis, release reporting and test data generation.
-  - Designed a two-pass AI coverage analysis tool that scanned 50+ repos and surfaced 50%+ previously undetected test gaps.
-  - Built a RAG-based test case generator (Azure DevOps PBI corpus) and a PR impact analyzer (Azure DevOps + AWS Bedrock).
-- **QA Manager**, Jun 2023 – Jul 2024
-  - Led a 45-member distributed QA organization (12 direct reports, 33 matrixed SDETs, 3 squads) with zero critical production defects for 18+ consecutive months.
-  - Architected the enterprise Selenium/Java + TestNG framework and integrated it with Jenkins CI/CD, enabling daily releases.
-  - Set up QA governance (defect severity matrix, release gates, automation standards): pre-UAT detection up 40%, production leakage down 25%.
-  - Mentored 15+ SDETs; 80% reached senior-level promotion within 18 months.
-- **QA Lead**, Jan 2018 – May 2023
-  - Scaled the Selenium/Java framework from 5 to 40+ applications using POM, hybrid and data-driven designs.
-  - Cut the release cycle from 3 days to under 24 hours through Jenkins CI/CD integration.
-- **QA Specialist / Automation Engineer**, Jan 2014 – Dec 2017
-  - Built a Selenium WebDriver + TestNG framework from scratch and a RestAssured API suite covering 150+ endpoints.
-- **QA Analyst**, Jun 2011 – Dec 2013
-  - Delivered functional, integration and regression testing for enterprise banking applications; introduced the team's first Selenium suite.
-
----
+- [api-automation-framework](https://github.com/Karthick-Udayakumar/api-automation-framework): Java, RestAssured, TestNG and Allure. Two Maven modules, a service layer, environment-driven config, token auth, smoke and regression suites. The sample suite runs against the public Restful Booker API.
+- [ai-locator-studio](https://github.com/Karthick-Udayakumar/ai-locator-studio): Python, Playwright and Streamlit. Reads a live page, ranks Playwright and Selenium locators, rejects brittle selectors, checks each against the page and exports CSV and JSON. Tests are not written yet.
+- [typescript-learning-2026](https://github.com/Karthick-Udayakumar/typescript-learning-2026): TypeScript practice, in progress.
 
 ## Skills
 
-- **GenAI & LLM:** LangChain · LangGraph · Azure OpenAI · AWS Bedrock · RAG · Agentic AI · Prompt Engineering · Semantic Search · Vector stores (MongoDB, OpenSearch)
-- **Test automation:** Selenium WebDriver · Playwright · TestNG · RestAssured · Page Object Model · Hybrid & data-driven frameworks · API & microservices testing
-- **Engineering & DevOps:** Python · TypeScript · Node.js · Java · SQL · Jenkins · Azure DevOps · Git · GitHub · Maven
-- **Leadership & process:** SDET management · QA governance · Test strategy · Shift-left & continuous testing · Agile · SAFe · Mentoring
-
----
-
-## GitHub activity
-
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/Karthick-Udayakumar/Karthick-Udayakumar/main/github-metrics.svg?v=2" alt="GitHub metrics" />
-
-</div>
-
----
-
-## Education & certifications
-
-- **B.E. Electrical & Electronics Engineering**, Thiagarajar College of Engineering, Madurai (2007 – 2011)
-- **ISTQB Certified Tester Advanced Level, Test Automation Engineer** (2023)
-- **SAFe for Teams** (2018)
-
----
+AWS Bedrock, AWS Lambda, RAG on Amazon OpenSearch, Model Context Protocol, Azure DevOps, GitHub Copilot, prompt engineering, rubric-based evaluation, TypeScript, Java, Selenium, Playwright.
 
 ## Contact
 
-📧 karthick2490@gmail.com · 📱 +91-9791650502 · 🔗 [LinkedIn](https://www.linkedin.com/in/karthick-udayakumar)
+[LinkedIn](https://www.linkedin.com/in/karthickudayakumar)
