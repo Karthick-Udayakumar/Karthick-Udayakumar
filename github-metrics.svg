@@ -21,7 +21,7 @@
   <text x="330" y="166" class="value" text-anchor="end">0</text>
   <line x1="40" x2="330" y1="180" y2="180" class="rule"/>
   <text x="40" y="202" class="label">Commits (last year)</text>
-  <text x="330" y="202" class="value" text-anchor="end">116</text>
+  <text x="330" y="202" class="value" text-anchor="end">118</text>
   <line x1="40" x2="330" y1="216" y2="216" class="rule"/>
   <text x="40" y="238" class="label">Pull requests (last year)</text>
   <text x="330" y="238" class="value" text-anchor="end">10</text>
@@ -39,17 +39,17 @@
   <text x="330" y="382" class="value" text-anchor="end">0</text>
   <line x1="40" x2="330" y1="396" y2="396" class="rule"/>
   <text x="40" y="418" class="label">Current streak (days)</text>
-  <text x="330" y="418" class="value" text-anchor="end">0</text>
+  <text x="330" y="418" class="value" text-anchor="end">1</text>
   <line x1="40" x2="330" y1="432" y2="432" class="rule"/>
   <text x="40" y="454" class="label">Longest streak (days)</text>
   <text x="330" y="454" class="value" text-anchor="end">4</text>
   <line x1="40" x2="330" y1="468" y2="468" class="rule"/>
   <text x="40" y="490" class="label">Playwright</text>
-  <text x="330" y="490" class="value" text-anchor="end">1 commit · last Dec 01</text>
+  <text x="330" y="490" class="value" text-anchor="end">3 commits · last Dec 20</text>
     <circle cx="396" cy="161" r="5" fill="#3572A5"/>
   <text x="410" y="166" class="label">Python</text>
   <rect x="530" y="155" width="130" height="10" rx="5" fill="#3572A5"/>
-  <text x="722" y="166" class="value" text-anchor="end">30.9%</text>
+  <text x="722" y="166" class="value" text-anchor="end">30.8%</text>
   <circle cx="396" cy="197" r="5" fill="#3178C6"/>
   <text x="410" y="202" class="label">TypeScript</text>
   <rect x="530" y="191" width="112" height="10" rx="5" fill="#3178C6"/>
@@ -57,7 +57,7 @@
   <circle cx="396" cy="233" r="5" fill="#E34C26"/>
   <text x="410" y="238" class="label">HTML</text>
   <rect x="530" y="227" width="97" height="10" rx="5" fill="#E34C26"/>
-  <text x="722" y="238" class="value" text-anchor="end">23.3%</text>
+  <text x="722" y="238" class="value" text-anchor="end">23.2%</text>
   <circle cx="396" cy="269" r="5" fill="#F1E05A"/>
   <text x="410" y="274" class="label">JavaScript</text>
   <rect x="530" y="263" width="46" height="10" rx="5" fill="#F1E05A"/>
