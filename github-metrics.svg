@@ -39,7 +39,7 @@
   <text x="330" y="382" class="value" text-anchor="end">0</text>
   <line x1="40" x2="330" y1="396" y2="396" class="rule"/>
   <text x="40" y="418" class="label">Current streak (days)</text>
-  <text x="330" y="418" class="value" text-anchor="end">1</text>
+  <text x="330" y="418" class="value" text-anchor="end">0</text>
   <line x1="40" x2="330" y1="432" y2="432" class="rule"/>
   <text x="40" y="454" class="label">Longest streak (days)</text>
   <text x="330" y="454" class="value" text-anchor="end">4</text>
